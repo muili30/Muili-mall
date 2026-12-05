@@ -153,5 +153,14 @@ card.querySelector('.price').textContent=symbols[currency]+converted.toLocaleStr
 }
 updatePrices();
 </script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("Muili Mall is ready!"))
+      .catch(error => console.error(error));
+  });
+}
+</script>
 </body>
 </html>
