@@ -1,1 +1,153 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muili Mall | Online Marketplace</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#101010;color:white}
+header{background:#080808;padding:20px;text-align:center;border-bottom:1px solid #c9a447}
+.logo{font-size:28px;font-weight:bold;color:#d6b65b}
+nav{display:flex;justify-content:space-around;padding:15px 5px;background:#181818}
+nav a{color:white;text-decoration:none;font-size:13px}
+.hero{text-align:center;padding:55px 20px;background:linear-gradient(135deg,#171717,#302714)}
+.hero h1{font-size:34px;color:#e1bd63}
+.hero p{color:#eee;line-height:1.6}
+button{background:#d2ae53;color:#111;border:0;padding:12px 20px;border-radius:6px;font-weight:bold}
+h2{color:#d6b65b;padding:0 16px}
+.search{padding:15px}
+.search input{width:100%;padding:14px;border-radius:7px;border:1px solid #c9a447;background:#222;color:white}
+.categories{display:flex;gap:10px;overflow:auto;padding:12px}
+.categories span{background:#272727;padding:12px;border-radius:20px;white-space:nowrap;color:#e0bd62}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px}
+.card{background:#202020;border:1px solid #393939;border-radius:9px;overflow:hidden;padding-bottom:14px}
+.product-image{height:125px;background:#302b20;display:flex;align-items:center;justify-content:center;font-size:55px}
+.card h3{font-size:15px;padding:0 10px}
+.card p{padding:0 10px;color:#d6b65b;font-weight:bold}
+.card button{margin-left:10px;padding:9px 12px}
+section{margin-bottom:25px}
+.info{background:#1b1b1b;padding:25px;text-align:center;line-height:1.8}
+footer{text-align:center;padding:25px;background:#080808;color:#aaa;font-size:13px}
+select{background:#222;color:white;padding:10px;border:1px solid #c9a447;border-radius:5px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">👑 MUILI MALL</div>
+<p>Your World of Shopping</p>
+</header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#categories">Categories</a>
+<a href="#products">Shop</a>
+<a href="#vendors">Sell with us</a>
+</nav>
+
+<div class="hero">
+<h1>WELCOME TO MUILI MALL</h1>
+<p>Discover amazing products from Nigeria and around the world.</p>
+<button onclick="document.getElementById('products').scrollIntoView()">SHOP NOW</button>
+</div>
+
+<div class="search">
+<input id="search" placeholder="Search for products..." oninput="searchProducts()">
+</div>
+
+<section id="categories">
+<h2>Shop by Category</h2>
+<div class="categories">
+<span>Fashion</span>
+<span>Bags</span>
+<span>Shoes</span>
+<span>Beauty</span>
+<span>Electronics</span>
+<span>Home</span>
+</div>
+</section>
+
+<section id="products">
+<h2>Featured Products</h2>
+<div style="padding:0 16px">
+<label>Currency: </label>
+<select id="currency" onchange="updatePrices()">
+<option value="NGN">NGN ₦</option>
+<option value="USD">USD $</option>
+<option value="GHS">GHS GH₵</option>
+</select>
+</div>
+
+<div class="products" id="product-list">
+<div class="card" data-price="15000">
+<div class="product-image">👜</div>
+<h3>Luxury Fashion Bag</h3>
+<p class="price"></p>
+<button onclick="addCart('Luxury Fashion Bag')">Add to Cart</button>
+</div>
+<div class="card" data-price="12000">
+<div class="product-image">👟</div>
+<h3>Fashion Sneakers</h3>
+<p class="price"></p>
+<button onclick="addCart('Fashion Sneakers')">Add to Cart</button>
+</div>
+<div class="card" data-price="8500">
+<div class="product-image">⌚</div>
+<h3>Classic Wristwatch</h3>
+<p class="price"></p>
+<button onclick="addCart('Classic Wristwatch')">Add to Cart</button>
+</div>
+<div class="card" data-price="10000">
+<div class="product-image">👗</div>
+<h3>Beautiful Dress</h3>
+<p class="price"></p>
+<button onclick="addCart('Beautiful Dress')">Add to Cart</button>
+</div>
+</div>
+</section>
+
+<section id="vendors" class="info">
+<h2>Become a Vendor</h2>
+<p>Join Muili Mall and grow your business with us.</p>
+<button onclick="alert('Vendor registration coming soon!')">Start Selling</button>
+</section>
+
+<div class="info">
+<h2>Shopping Made Easy</h2>
+<p>Shop locally and internationally.</p>
+<p>🇳🇬 Nigeria | 🇬🇭 Ghana | 🌍 Worldwide</p>
+</div>
+
+<footer>
+<p>👑 MUILI MALL</p>
+<p>Your Trusted Online Marketplace</p>
+<p>© 2026 Muili Mall. All Rights Reserved.</p>
+</footer>
+
+<script>
+let cart=[];
+function addCart(name){
+cart.push(name);
+alert(name+' added to your cart! Items: '+cart.length);
+}
+function searchProducts(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(q)?'block':'none';
+});
+}
+function updatePrices(){
+let currency=document.getElementById('currency').value;
+let symbols={NGN:'₦',USD:'$',GHS:'GH₵'};
+document.querySelectorAll('.card').forEach(card=>{
+let price=Number(card.dataset.price);
+let converted=currency==='USD'?price/1500:currency==='GHS'?price/11:price;
+card.querySelector('.price').textContent=symbols[currency]+converted.toLocaleString('en-US',{maximumFractionDigits:2});
+});
+}
+updatePrices();
+</script>
+</body>
+</html>
