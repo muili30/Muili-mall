@@ -1,11 +1,18 @@
 {
   "name": "Muili Mall",
   "short_name": "Muili Mall",
-  "description": "Shop fashion, bags, shoes, beauty, electronics and more.",
+  "description": "Muili Mall is an online shopping marketplace for fashion, bags, shoes, beauty, electronics and more in Nigeria, Ghana and beyond.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0B0B0B",
   "theme_color": "#D4AF37",
-  "orientation": "portrait"
+  "icons": [
+    {
+      "src": "muili-icon.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
